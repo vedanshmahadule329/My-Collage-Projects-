@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIBRAX | Smart Digital Library</title>
+
+    <link rel="stylesheet" href="libarary.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>📚 LIBRAX</h2>
+    <p class="sub">SMART LIBRARY</p>
+
+    <nav>
+        <button onclick="showPage('dashboard')">▦ Dashboard</button>
+        <button onclick="showPage('books')">📖 Book Collection</button>
+        <button onclick="showPage('members')">👥 Members</button>
+        <button onclick="showPage('transactions')">⇄ Issue & Return</button>
+        <button onclick="showPage('analytics')">📊 Analytics</button>
+    </nav>
+
+    <div class="admin">
+        <div class="avatar">AD</div>
+        <div>
+            <b>Admin User</b>
+            <small>Library Administrator</small>
+        </div>
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <p class="subtitle">LIBRARY MANAGEMENT / OVERVIEW</p>
+            <h1 id="heading">Welcome Back, Admin ✨</h1>
+        </div>
+        <button class="theme" onclick="toggleTheme()">☼</button>
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page active">
+
+        <div class="hero">
+            <div>
+                <span>YOUR LIBRARY AT A GLANCE</span>
+                <h1>Knowledge is growing.<br>Keep it moving.</h1>
+                <p>Manage your digital library smarter and faster.</p>
+                <button onclick="showPage('books')">Explore Books ↗</button>
+            </div>
+            <div class="hero-icon">📚</div>
+        </div>
+
+        <h2>Library Overview</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <p>Total Books</p>
+                <h1 id="totalBooks">0</h1>
+                <span>In collection</span>
+            </div>
+
+            <div class="stat">
+                <p>Available Books</p>
+                <h1 id="availableBooks">0</h1>
+                <span>Ready to issue</span>
+            </div>
+
+            <div class="stat">
+                <p>Issued Books</p>
+                <h1 id="issuedBooks">0</h1>
+                <span>Currently borrowed</span>
+            </div>
+
+            <div class="stat">
+                <p>Members</p>
+                <h1 id="totalMembers">0</h1>
+                <span>Registered readers</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Library Activity</h2>
+            <canvas id="activityChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h2>Recent Transactions</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Member</th>
+                            <th>Issued</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK COLLECTION -->
+
+    <section id="books" class="page">
+        <div class="section-head">
+            <div>
+                <h2>Book Collection</h2>
+                <p>Manage your library catalogue.</p>
+            </div>
+            <button class="primary" onclick="openBookForm()">+ Add New Book</button>
+        </div>
+
+        <input type="text" id="searchBook"
+        placeholder="Search book or author..." oninput="renderBooks()">
+
+        <div id="bookList" class="book-grid"></div>
+    </section>
+
+    <!-- MEMBERS -->
+
+    <section id="members" class="page">
+        <div class="section-head">
+            <h2>Library Members</h2>
+            <button class="primary" onclick="openMemberForm()">+ Add Member</button>
+        </div>
+
+        <div id="memberList" class="member-grid"></div>
+    </section>
+
+    <!-- ISSUE RETURN -->
+
+    <section id="transactions" class="page">
+        <div class="section-head">
+            <h2>Issue & Return Desk</h2>
+            <button class="primary" onclick="issueBook()">+ Issue Book</button>
+        </div>
+
+        <div class="panel table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Member</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ANALYTICS -->
+
+    <section id="analytics" class="page">
+        <h2>Library Analytics</h2>
+        <p>Monitor your library performance.</p>
+
+        <div class="stats">
+            <div class="stat">
+                <p>Overdue Books</p>
+                <h1 id="overdueBooks">0</h1>
+            </div>
+            <div class="stat">
+                <p>Transactions</p>
+                <h1 id="totalTransactions">0</h1>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Book Categories</h2>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <button class="primary" onclick="exportCSV()">Export CSV Report ↓</button>
+    </section>
+
+</main>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">×</button>
+        <h2 id="modalTitle">Add Record</h2>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="libarary.js"></script>
+</body>
+</html>
